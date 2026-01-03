@@ -1,4 +1,5 @@
 """Constants for the Whatsminer integration."""
+
 from homeassistant.const import Platform
 
 DOMAIN = "whatsminer"
@@ -30,6 +31,7 @@ JOULES_PER_TERA_HASH = "J/TH"
 SENSOR_HASHRATE = "hashrate"
 SENSOR_EXPECTED_HASHRATE = "expected_hashrate"
 SENSOR_TEMPERATURE_AVG = "temperature_avg"
+SENSOR_LIQUID_TEMP = "liquid_temp"
 SENSOR_WATTAGE = "wattage"
 SENSOR_WATTAGE_LIMIT = "wattage_limit"
 SENSOR_EFFICIENCY = "efficiency"

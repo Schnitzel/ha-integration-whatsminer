@@ -1,4 +1,5 @@
 """Support for Whatsminer sensors."""
+
 from __future__ import annotations
 
 import logging
@@ -51,6 +52,13 @@ SENSOR_TYPES: dict[str, SensorEntityDescription] = {
     "temperature_avg": SensorEntityDescription(
         key="temperature_avg",
         name="Temperature",
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        device_class=SensorDeviceClass.TEMPERATURE,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    "liquid_temp": SensorEntityDescription(
+        key="liquid_temp",
+        name="Liquid Temperature",
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         device_class=SensorDeviceClass.TEMPERATURE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -216,15 +224,15 @@ class WhatsminerSensor(CoordinatorEntity, SensorEntity):
     def native_value(self):
         """Return the state of the sensor."""
         value = self.coordinator.data.get(self._sensor_key)
-        
+
         # Format hashrate values
         if self._sensor_key in ["hashrate", "expected_hashrate"] and value is not None:
             return round(value, 2)
-        
+
         # Format efficiency
         if self._sensor_key == "efficiency" and value is not None:
             return round(value, 2)
-            
+
         return value
 
     @property
@@ -252,7 +260,9 @@ class WhatsminerBoardSensor(CoordinatorEntity, SensorEntity):
         self._sensor_key = sensor_key
         self._board_index = board_index
         self._board_slot = board_slot
-        self._attr_unique_id = f"{coordinator.data['mac']}_board_{board_slot}_{sensor_key}"
+        self._attr_unique_id = (
+            f"{coordinator.data['mac']}_board_{board_slot}_{sensor_key}"
+        )
         self._attr_name = f"Board {board_slot} {description.name}"
 
     @property
